@@ -100,3 +100,46 @@ class UserResponseSerializer(serializers.ModelSerializer):
     def get_status(self, obj: User) -> str:
         """Return status as ACTIVE/INACTIVE."""
         return "ACTIVE" if obj.status else "INACTIVE"
+
+
+class UserLoginSerializer(serializers.Serializer):
+    """Serializer for user login with username/email and password."""
+    username = serializers.CharField(required=True)
+    password = serializers.CharField(required=True, write_only=True, style={'input_type': 'password'})
+
+    def validate(self, attrs: Dict[str, Any]) -> Dict[str, Any]:
+        """Validate login credentials."""
+        username = attrs.get('username')
+        password = attrs.get('password')
+
+        if not username or not password:
+            raise serializers.ValidationError("Username and password are required")
+
+        # Check if username is actually an email
+        if '@' in username:
+            # Login with email
+            try:
+                user = User.objects.get(email=username)
+            except User.DoesNotExist:
+                raise serializers.ValidationError("Invalid email or password")
+        else:
+            # Login with username
+            try:
+                user = User.objects.get(username=username)
+            except User.DoesNotExist:
+                raise serializers.ValidationError("Invalid username or password")
+
+        # Check password
+        if not user.check_password(password):
+            raise serializers.ValidationError("Invalid credentials")
+
+        # Check if user is active
+        if not user.is_active:
+            raise serializers.ValidationError("User account is disabled")
+
+        # Check custom status field
+        if not user.status:
+            raise serializers.ValidationError("User account is inactive")
+
+        attrs['user'] = user
+        return attrs

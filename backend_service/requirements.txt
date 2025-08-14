@@ -4,6 +4,10 @@ Django==5.0.0
 # Django REST Framework
 djangorestframework==3.16.0
 
+# JWT Authentication
+djangorestframework-simplejwt==5.3.0
+PyJWT==2.8.0
+
 # Database
 psycopg2-binary==2.9.9
 
