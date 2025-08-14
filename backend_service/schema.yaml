@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: Backend Service API
+  version: 1.0.0
+  description: Microservice Backend API for the POC3 Application
+paths:
+  /api/v1/core/health/:
+    get:
+      operationId: v1_core_health_retrieve
+      description: Health check endpoint for the service.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/core/info/:
+    get:
+      operationId: v1_core_info_retrieve
+      description: API information endpoint.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /auth/signup/:
+    post:
+      operationId: auth_signup_create
+      description: |-
+        Create a new user account.
+
+        Expected payload:
+        {
+            "username": "john.doe",
+            "rank": "Officer1",
+            "email": "john.doe@example.com",
+            "unitname": "IGD",
+            "mobileNo": "+919595422695",
+            "personalNo": "+919863758455",
+            "designation": "sr eng",
+            "phoneNo": "+95867816686"
+        }
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

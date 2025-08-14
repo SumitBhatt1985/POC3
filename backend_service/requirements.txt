@@ -1,0 +1,52 @@
+# Django 5.0
+Django==5.0.0
+
+# Django REST Framework
+djangorestframework==3.16.0
+
+# Database
+psycopg2-binary==2.9.9
+
+# CORS headers
+django-cors-headers==4.5.0
+
+# Environment variables
+python-dotenv==1.0.1
+
+# API Documentation
+drf-spectacular==0.27.2
+
+# Filtering
+django-filter==24.3
+
+# Image processing
+Pillow==10.4.0
+
+# Development dependencies
+django-debug-toolbar==4.4.6
+
+# Testing
+pytest==8.3.2
+pytest-django==4.9.0
+factory-boy==3.3.1
+
+# Code quality
+flake8==7.1.1
+black==24.8.0
+isort==5.13.2
+
+# Production server
+gunicorn==23.0.0
+
+# Caching
+redis==5.1.0
+django-redis==5.4.0
+
+# Celery for async tasks
+celery==5.4.0
+
+# Security
+django-ratelimit==4.1.0
+
+# Monitoring and logging
+sentry-sdk[django]==2.14.0
